@@ -4,8 +4,10 @@ import dotenv from "dotenv";
 dotenv.config();
 
 export default defineConfig({
-  earlyAccess: true,
   schema: "prisma/schema.prisma",
+  migrations: {
+    seed: 'npx ts-node --compiler-options {"module":"CommonJS"} prisma/seed.ts',
+  },
   datasource: {
     url: process.env.DIRECT_URL || process.env.DATABASE_URL,
   },

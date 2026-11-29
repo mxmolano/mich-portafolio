@@ -1,26 +1,850 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =========================================================
+1. DESIGN SYSTEM — TAILWIND CSS 4
+   ========================================================= */
 
 @theme inline {
+  /* Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-tertiary: var(--surface-tertiary);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* Typography */
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+
+  /* Border radius */
+  --radius-card: var(--ds-radius-card);
+  --radius-control: var(--ds-radius-control);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+/* =========================================================
+2. DEFAULT THEME — DARK
+   ========================================================= */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Base colors */
+  --background: hsl(250, 24%, 9%);
+  --foreground: hsl(0, 0%, 98%);
+
+  /* Surfaces */
+  --surface: hsl(250, 21%, 11%);
+  --surface-secondary: hsl(250, 21%, 13%);
+  --surface-tertiary: hsl(248, 6%, 18%);
+
+  /* Borders */
+  --border: hsl(248, 6%, 22%);
+  --border-strong: hsl(248, 6%, 35%);
+
+  /* Muted */
+  --muted: hsl(248, 6%, 55%);
+  --muted-foreground: hsl(248, 6%, 72%);
+
+  /* Brand */
+  --primary: hsl(270, 70%, 70%);
+  --primary-foreground: hsl(0, 0%, 100%);
+
+  --secondary: hsl(250, 21%, 15%);
+  --secondary-foreground: hsl(0, 0%, 95%);
+
+  /* Typography */
+  --font-ui: Arial, Helvetica, sans-serif;
+  --font-code: "Courier New", monospace;
+
+  /* Radius */
+  --ds-radius-card: 12px;
+  --ds-radius-control: 6px;
+
+  /* Semantic tones */
+  --tone-success: hsl(152, 38%, 42%);
+  --tone-success-bg: hsl(152, 15%, 10%);
+  --tone-success-border: hsl(152, 25%, 23%);
+
+  --tone-primary: hsl(270, 60%, 60%);
+  --tone-primary-bg: hsl(270, 38%, 12%);
+  --tone-primary-border: hsl(270, 35%, 27%);
+
+  --tone-info: hsl(220, 80%, 60%);
+  --tone-info-bg: hsl(220, 55%, 10%);
+  --tone-info-border: hsl(220, 40%, 25%);
+
+  --tone-warning: hsl(44, 75%, 52%);
+  --tone-warning-bg: hsl(44, 40%, 8%);
+  --tone-warning-border: hsl(44, 40%, 25%);
+
+  --tone-danger: hsl(1, 62%, 55%);
+  --tone-danger-bg: hsl(1, 35%, 10%);
+  --tone-danger-border: hsl(1, 40%, 27%);
+
+  --tone-secondary: hsl(248, 6%, 65%);
+  --tone-secondary-bg: hsl(248, 6%, 16%);
+  --tone-secondary-border: hsl(248, 6%, 30%);
+
+  --tone-cyan: hsl(180, 50%, 50%);
+  --tone-cyan-bg: hsl(180, 25%, 10%);
+  --tone-cyan-border: hsl(180, 30%, 25%);
+
+  --tone-pink: hsl(270, 70%, 65%);
+  --tone-pink-bg: hsl(270, 38%, 12%);
+  --tone-pink-border: hsl(270, 35%, 27%);
+}
+
+
+/* =========================================================
+3. LIGHT THEME
+   ========================================================= */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Base colors */
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(250, 24%, 9%);
+
+  /* Surfaces */
+  --surface: hsl(0, 0%, 100%);
+  --surface-secondary: hsl(250, 24%, 97%);
+  --surface-tertiary: hsl(248, 6%, 93%);
+
+  /* Borders */
+  --border: hsl(248, 6%, 88%);
+  --border-strong: hsl(248, 6%, 75%);
+
+  /* Muted */
+  --muted: hsl(248, 6%, 55%);
+  --muted-foreground: hsl(248, 6%, 38%);
+
+  /* Brand */
+  --primary: hsl(270, 70%, 55%);
+  --primary-foreground: hsl(0, 0%, 100%);
+
+  --secondary: hsl(250, 24%, 96%);
+  --secondary-foreground: hsl(250, 24%, 15%);
+
+  /* Radius */
+  --ds-radius-card: 12px;
+  --ds-radius-control: 6px;
+
+  /* Semantic tones */
+  --tone-success: hsl(152, 38%, 34%);
+  --tone-success-bg: hsl(152, 40%, 97%);
+  --tone-success-border: hsl(152, 32%, 80%);
+
+  --tone-primary: hsl(270, 55%, 48%);
+  --tone-primary-bg: hsl(270, 70%, 98%);
+  --tone-primary-border: hsl(270, 50%, 85%);
+
+  --tone-info: hsl(220, 65%, 45%);
+  --tone-info-bg: hsl(220, 55%, 97%);
+  --tone-info-border: hsl(220, 55%, 82%);
+
+  --tone-warning: hsl(44, 75%, 38%);
+  --tone-warning-bg: hsl(44, 75%, 97%);
+  --tone-warning-border: hsl(44, 60%, 78%);
+
+  --tone-danger: hsl(1, 62%, 45%);
+  --tone-danger-bg: hsl(1, 55%, 97%);
+  --tone-danger-border: hsl(1, 50%, 82%);
+
+  --tone-secondary: hsl(248, 6%, 42%);
+  --tone-secondary-bg: hsl(248, 6%, 96%);
+  --tone-secondary-border: hsl(248, 6%, 85%);
+
+  --tone-cyan: hsl(180, 50%, 35%);
+  --tone-cyan-bg: hsl(180, 40%, 96%);
+  --tone-cyan-border: hsl(180, 35%, 80%);
+
+  --tone-pink: hsl(270, 55%, 48%);
+  --tone-pink-bg: hsl(270, 70%, 98%);
+  --tone-pink-border: hsl(270, 50%, 85%);
+}
+
+
+/* =========================================================
+4. TERMINAL THEME
+   ========================================================= */
+
+[data-theme="terminal"] {
+  color-scheme: dark;
+
+  /* Base colors */
+  --background: #000000;
+  --foreground: #36ff72;
+
+  /* Surfaces */
+  --surface: #050a05;
+  --surface-secondary: #071007;
+  --surface-tertiary: #0b190b;
+
+  /* Borders */
+  --border: #164b22;
+  --border-strong: #28a745;
+
+  /* Muted */
+  --muted: #268c43;
+  --muted-foreground: #79c98b;
+
+  /* Brand */
+  --primary: #39ff72;
+  --primary-foreground: #000000;
+
+  --secondary: #071507;
+  --secondary-foreground: #39ff72;
+
+  /* Typography */
+  --font-ui: "Courier New", Courier, monospace;
+  --font-code: "Courier New", Courier, monospace;
+
+  /* Radius */
+  --ds-radius-card: 2px;
+  --ds-radius-control: 2px;
+
+  /* Semantic tones */
+  --tone-success: #39ff72;
+  --tone-success-bg: #071507;
+  --tone-success-border: #1b7935;
+
+  --tone-primary: #39ff72;
+  --tone-primary-bg: #071507;
+  --tone-primary-border: #1b7935;
+
+  --tone-info: #42d9ff;
+  --tone-info-bg: #031216;
+  --tone-info-border: #126075;
+
+  --tone-warning: #eaff55;
+  --tone-warning-bg: #151804;
+  --tone-warning-border: #707a18;
+
+  --tone-danger: #ff5555;
+  --tone-danger-bg: #190606;
+  --tone-danger-border: #7a2222;
+
+  --tone-secondary: #91b99a;
+  --tone-secondary-bg: #091009;
+  --tone-secondary-border: #294a30;
+
+  --tone-cyan: #42fff0;
+  --tone-cyan-bg: #031513;
+  --tone-cyan-border: #16776d;
+
+  --tone-pink: #ff62ce;
+  --tone-pink-bg: #170715;
+  --tone-pink-border: #75245e;
+}
+
+
+/* =========================================================
+5. PHOSPHOR THEME
+   ========================================================= */
+
+[data-theme="phosphor"] {
+  color-scheme: dark;
+
+  /* Base colors */
+  --background: #16002b;
+  --foreground: #edddff;
+
+  /* Surfaces */
+  --surface: #20003b;
+  --surface-secondary: #290047;
+  --surface-tertiary: #35005c;
+
+  /* Borders */
+  --border: #4c1677;
+  --border-strong: #8b32d1;
+
+  /* Muted */
+  --muted: #9863bb;
+  --muted-foreground: #c5a0e6;
+
+  /* Brand */
+  --primary: #00f5a0;
+  --primary-foreground: #16002b;
+
+  --secondary: #290047;
+  --secondary-foreground: #edddff;
+
+  /* Typography */
+  --font-ui: Arial, Helvetica, sans-serif;
+  --font-code: "Courier New", monospace;
+
+  /* Radius */
+  --ds-radius-card: 12px;
+  --ds-radius-control: 6px;
+
+  /* Semantic tones */
+  --tone-success: #00ff9d;
+  --tone-success-bg: #062d2a;
+  --tone-success-border: #007c69;
+
+  --tone-primary: #bb55ff;
+  --tone-primary-bg: #31004b;
+  --tone-primary-border: #8532c5;
+
+  --tone-info: #00eaff;
+  --tone-info-bg: #052d45;
+  --tone-info-border: #087a9c;
+
+  --tone-warning: #f6ed45;
+  --tone-warning-bg: #302b08;
+  --tone-warning-border: #8a7e12;
+
+  --tone-danger: #ff4eae;
+  --tone-danger-bg: #350923;
+  --tone-danger-border: #a32b70;
+
+  --tone-secondary: #b38ad8;
+  --tone-secondary-bg: #290047;
+  --tone-secondary-border: #68418b;
+
+  --tone-cyan: #00f5e9;
+  --tone-cyan-bg: #042c39;
+  --tone-cyan-border: #087e91;
+
+  --tone-pink: #ff4fce;
+  --tone-pink-bg: #35052e;
+  --tone-pink-border: #9a267c;
+}
+
+
+/* =========================================================
+6. ACCESSIBILITY THEME
+   ========================================================= */
+
+[data-theme="a11y"] {
+  color-scheme: dark;
+
+  /* Base colors */
+  --background: #000000;
+  --foreground: #ffffff;
+
+  /* Surfaces */
+  --surface: #080808;
+  --surface-secondary: #111111;
+  --surface-tertiary: #202020;
+
+  /* Borders */
+  --border: #ffffff;
+  --border-strong: #ffffff;
+
+  /* Muted */
+  --muted: #dddddd;
+  --muted-foreground: #ffffff;
+
+  /* Brand */
+  --primary: #ffff00;
+  --primary-foreground: #000000;
+
+  --secondary: #222222;
+  --secondary-foreground: #ffffff;
+
+  /* Typography */
+  --font-ui: Arial, Helvetica, sans-serif;
+  --font-code: "Courier New", monospace;
+
+  /* Radius */
+  --ds-radius-card: 4px;
+  --ds-radius-control: 4px;
+
+  /* Semantic tones */
+  --tone-success: #00ff66;
+  --tone-success-bg: #00220d;
+  --tone-success-border: #00ff66;
+
+  --tone-primary: #ffff00;
+  --tone-primary-bg: #292900;
+  --tone-primary-border: #ffff00;
+
+  --tone-info: #00eaff;
+  --tone-info-bg: #00252b;
+  --tone-info-border: #00eaff;
+
+  --tone-warning: #ffff00;
+  --tone-warning-bg: #292900;
+  --tone-warning-border: #ffff00;
+
+  --tone-danger: #ff7777;
+  --tone-danger-bg: #350000;
+  --tone-danger-border: #ff7777;
+
+  --tone-secondary: #ffffff;
+  --tone-secondary-bg: #202020;
+  --tone-secondary-border: #ffffff;
+
+  --tone-cyan: #00ffff;
+  --tone-cyan-bg: #002828;
+  --tone-cyan-border: #00ffff;
+
+  --tone-pink: #ff80ff;
+  --tone-pink-bg: #290029;
+  --tone-pink-border: #ff80ff;
+}
+
+
+/* =========================================================
+7. GLOBAL RESET
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
 }
 
 body {
+  min-height: 100vh;
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:not([class]) {
+  color: inherit;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+
+/* =========================================================
+8. REUSABLE COMPONENTS
+   Estructura visual genérica.
+   Los tamaños se controlan con Tailwind.
+   ========================================================= */
+
+
+/* CARD */
+
+.card {
+  color: var(--foreground);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+
+/* PANEL */
+
+.panel {
+  color: var(--foreground);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+
+/* BADGE */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+
+/* ICON BOX */
+
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
+}
+
+
+/* BUTTON */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+
+/* INPUT */
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--foreground);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  outline: none;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--muted);
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+
+/* DIVIDER */
+
+.divider {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background: var(--border);
+}
+
+
+/* =========================================================
+9. SEMANTIC TONE SYSTEM
+   Los tonos son independientes de los componentes.
+   ========================================================= */
+
+.tone-success {
+  --component-tone: var(--tone-success);
+  --component-tone-bg: var(--tone-success-bg);
+  --component-tone-border: var(--tone-success-border);
+}
+
+.tone-primary {
+  --component-tone: var(--tone-primary);
+  --component-tone-bg: var(--tone-primary-bg);
+  --component-tone-border: var(--tone-primary-border);
+}
+
+.tone-info {
+  --component-tone: var(--tone-info);
+  --component-tone-bg: var(--tone-info-bg);
+  --component-tone-border: var(--tone-info-border);
+}
+
+.tone-warning {
+  --component-tone: var(--tone-warning);
+  --component-tone-bg: var(--tone-warning-bg);
+  --component-tone-border: var(--tone-warning-border);
+}
+
+.tone-danger {
+  --component-tone: var(--tone-danger);
+  --component-tone-bg: var(--tone-danger-bg);
+  --component-tone-border: var(--tone-danger-border);
+}
+
+.tone-secondary {
+  --component-tone: var(--tone-secondary);
+  --component-tone-bg: var(--tone-secondary-bg);
+  --component-tone-border: var(--tone-secondary-border);
+}
+
+.tone-cyan {
+  --component-tone: var(--tone-cyan);
+  --component-tone-bg: var(--tone-cyan-bg);
+  --component-tone-border: var(--tone-cyan-border);
+}
+
+.tone-pink {
+  --component-tone: var(--tone-pink);
+  --component-tone-bg: var(--tone-pink-bg);
+  --component-tone-border: var(--tone-pink-border);
+}
+
+
+/* =========================================================
+   COMPONENTES — APLICACIÓN VISUAL DE TONOS
+========================================================= */
+
+/* Tarjetas base */
+
+.card {
+  color: var(--foreground);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+/* Tarjetas con tonos */
+
+.card[class*="tone-"] {
+  color: var(--foreground);
+  background: var(--component-tone-bg);
+  border: 1px solid var(--component-tone-border);
+}
+
+/* Paneles */
+
+.panel {
+  color: var(--foreground);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+/* Iconos base */
+
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  color: var(--muted-foreground);
+  background: var(--surface-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+/* Iconos con tonos */
+
+.icon-box[class*="tone-"] {
+  color: var(--component-tone);
+  background: var(--component-tone-bg);
+  border: 1px solid var(--component-tone-border);
+}
+
+/* Accesibilidad */
+
+[data-theme="a11y"] .card,
+[data-theme="a11y"] .panel {
+  border-width: 2px;
+}
+
+
+/* =========================================================
+10. TONE APPLICATION
+   Los componentes reciben el tono mediante una clase.
+   ========================================================= */
+
+
+/* Cards */
+
+.card[class*="tone-"] {
+  background: var(--component-tone-bg);
+  border-color: var(--component-tone-border);
+}
+
+
+/* Panels */
+
+.panel[class*="tone-"] {
+  background: var(--component-tone-bg);
+  border-color: var(--component-tone-border);
+}
+
+
+/* Text */
+
+.text-tone {
+  color: var(--component-tone);
+}
+
+
+/* Icon boxes */
+
+.icon-box[class*="tone-"] {
+  color: var(--component-tone);
+  background: var(--component-tone-bg);
+  border: 1px solid var(--component-tone-border);
+}
+
+
+/* Badges */
+
+.badge[class*="tone-"] {
+  color: var(--component-tone);
+  background: var(--component-tone-bg);
+  border: 1px solid var(--component-tone-border);
+}
+
+
+/* Buttons */
+
+.button[class*="tone-"] {
+  color: var(--component-tone);
+  background: var(--component-tone-bg);
+  border: 1px solid var(--component-tone-border);
+}
+
+
+/* =========================================================
+11. THEME-SPECIFIC ADJUSTMENTS
+   ========================================================= */
+
+
+/* Terminal */
+
+[data-theme="terminal"] .card,
+[data-theme="terminal"] .panel {
+  border-radius: 2px;
+}
+
+[data-theme="terminal"] button,
+[data-theme="terminal"] input,
+[data-theme="terminal"] textarea,
+[data-theme="terminal"] select {
+  border-radius: 2px;
+}
+
+[data-theme="terminal"] ::selection {
+  color: #000000;
+  background: #39ff72;
+}
+
+
+/* Accessibility */
+
+[data-theme="a11y"] {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+[data-theme="a11y"] .card,
+[data-theme="a11y"] .panel {
+  border-width: 2px;
+}
+
+[data-theme="a11y"] button,
+[data-theme="a11y"] a,
+[data-theme="a11y"] input,
+[data-theme="a11y"] select,
+[data-theme="a11y"] textarea {
+  outline-offset: 3px;
+}
+
+[data-theme="a11y"] button:focus-visible,
+[data-theme="a11y"] a:focus-visible,
+[data-theme="a11y"] input:focus-visible,
+[data-theme="a11y"] select:focus-visible,
+[data-theme="a11y"] textarea:focus-visible {
+  outline: 3px solid var(--primary);
+}
+
+
+/* =========================================================
+12. GLOBAL SELECTION
+   ========================================================= */
+
+::selection {
+  color: var(--background);
+  background: var(--primary);
+}
+
+
+/* =========================================================
+13. MOTION SETTINGS
+   Diseño estático: sin animaciones ni transiciones.
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+*:hover {
+  transform: none;
+}
+/* =========================================================
+   MARQUESINA HORIZONTAL CONTINUA
+   ========================================================= */
+
+@keyframes marquee-scroll-x {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-wrapper {
+  position: static;
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: max-content;
+  white-space: nowrap;
+  animation: marquee-scroll-x 28s linear infinite !important;
+  will-change: transform;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused !important;
 }

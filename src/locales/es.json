@@ -1,0 +1,15 @@
+{
+  "hero": {
+    "badge": "Laboratorio Creativo",
+    "title_main": "Mi Portafolio",
+    "title_accent": "&",
+    "title_end": "Blog",
+    "description": "Espacio en construcción constante. Aquí rompo las reglas del diseño tradicional mientras conecto código robusto con Supabase."
+  },
+  "projects": {
+    "title": "Proyectos en la BD",
+    "empty": "⚠️ No hay proyectos en la base de datos todavía. ¡Agrega el primero!",
+    "tag": "Proyecto Fullstack",
+    "explore": "EXPLORAR"
+  }
+}
